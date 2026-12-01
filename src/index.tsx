@@ -275,7 +275,7 @@ const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
           name={name}
           data={segmentedOption}
           itemRender={itemRender}
-          key={optionValue}
+          key={`${typeof optionValue}-${optionValue}`}
           prefixCls={prefixCls}
           className={clsx(
             segmentedOption.className,

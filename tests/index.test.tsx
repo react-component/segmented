@@ -879,4 +879,33 @@ describe('Segmented keyboard navigation', () => {
       expect(React.isValidElement(callArgs[0])).toBeTruthy();
     });
   });
+
+  it('should distinguish option keys by value type', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const onChange = jest.fn();
+    const { container, rerender } = render(
+      <Segmented
+        options={[
+          { label: 'Number 1', value: 1 },
+          { label: 'String 1', value: '1' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    rerender(
+      <Segmented options={[{ label: 'Two', value: 2 }]} onChange={onChange} />,
+    );
+
+    const labels = Array.from(
+      container.querySelectorAll('.rc-segmented-item-label'),
+    ).map((node) => node.textContent);
+    expect(labels).toEqual(['Two']);
+
+    fireEvent.click(container.querySelectorAll('.rc-segmented-item-input')[0]);
+    expect(onChange).toHaveBeenCalledWith(2);
+
+    expect(errorSpy).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
 });
