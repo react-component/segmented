@@ -661,6 +661,27 @@ describe('rc-segmented', () => {
     offsetParentSpy.mockRestore();
   });
 
+  it('submits the selected option value in a native form', () => {
+    const onChange = jest.fn();
+    const { getByRole } = render(
+      <form aria-label="Preferences">
+        <Segmented<string | number>
+          name="frequency"
+          options={[{ label: 'Weekly', value: 'weekly' }, 0]}
+          onChange={onChange}
+        />
+      </form>,
+    );
+    const form = getByRole('form', { name: 'Preferences' }) as HTMLFormElement;
+
+    expect(new FormData(form).getAll('frequency')).toEqual(['weekly']);
+
+    fireEvent.click(getByRole('radio', { name: '0' }));
+
+    expect(new FormData(form).getAll('frequency')).toEqual(['0']);
+    expect(onChange).toHaveBeenCalledWith(0);
+  });
+
   it('all children should have a name property', () => {
     const GROUP_NAME = 'GROUP_NAME';
     const { container } = render(

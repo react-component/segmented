@@ -135,6 +135,7 @@ const InternalSegmentedOption: React.FC<{
     >
       <input
         name={name}
+        value={value ?? undefined}
         className={`${prefixCls}-item-input`}
         type="radio"
         disabled={disabled}
