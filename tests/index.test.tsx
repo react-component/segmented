@@ -719,6 +719,31 @@ describe('Segmented keyboard navigation', () => {
     expect(onChange).toHaveBeenCalledWith('Web');
   });
 
+  it.each([
+    ['ArrowLeft', 'Web'],
+    ['ArrowUp', 'Web'],
+    ['ArrowRight', 'iOS'],
+    ['ArrowDown', 'iOS'],
+  ])('handles %s when the selected option is missing', (key, expected) => {
+    const onChange = jest.fn();
+    const { getAllByRole } = render(
+      <Segmented
+        value="Removed"
+        options={[
+          'iOS',
+          'Android',
+          'Web',
+          { value: 'Other', label: 'Other', disabled: true },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(getAllByRole('radio')[0], { key });
+    expect(onChange).toHaveBeenCalledWith(expected);
+  });
+
   it('should skip Tab navigation when disabled', async () => {
     const user = userEvent.setup();
     const { container } = render(

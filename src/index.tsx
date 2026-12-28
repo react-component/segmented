@@ -244,7 +244,11 @@ const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
       );
 
       const total = validOptions.length;
-      const nextIndex = (currentIndex + offset + total) % total;
+      // Moving backwards from a missing value should start at the last option.
+      const nextIndex =
+        currentIndex === -1 && offset < 0
+          ? total - 1
+          : (currentIndex + offset + total) % total;
       const nextOption = validOptions[nextIndex];
 
       if (nextOption && nextOption.value !== rawValue) {
