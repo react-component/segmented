@@ -306,12 +306,19 @@ describe('rc-segmented', () => {
         .mockReturnValue(container);
 
       try {
+        const items = container.getElementsByClassName('app:segment-item');
+        Object.defineProperty(items[0], 'offsetLeft', { value: 8 });
+        Object.defineProperty(items[1], 'offsetLeft', { value: 70 });
+
         const radios = getAllByRole('radio');
         fireEvent.click(radios[1]);
         expect(radios[1]).toBeChecked();
-        expect(
-          container.getElementsByClassName('app:segment-thumb'),
-        ).toHaveLength(1);
+        const thumbs = container.getElementsByClassName('app:segment-thumb');
+        expect(thumbs).toHaveLength(1);
+        expect(thumbs[0]).toHaveStyle({
+          '--thumb-start-left': '8px',
+          '--thumb-active-left': '70px',
+        });
       } finally {
         offsetParent.mockRestore();
       }
