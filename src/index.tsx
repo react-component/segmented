@@ -254,6 +254,10 @@ const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
     };
 
     const handleKeyDown = (event: React.KeyboardEvent) => {
+      if (event.defaultPrevented) {
+        return;
+      }
+
       switch (event.key) {
         case 'ArrowLeft':
         case 'ArrowUp':
