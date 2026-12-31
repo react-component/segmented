@@ -694,6 +694,27 @@ describe('Segmented keyboard navigation', () => {
     expect(firstInput).toHaveFocus();
   });
 
+  it('skips only arrow keys canceled during capture', () => {
+    const onChange = jest.fn();
+    const { getAllByRole } = render(
+      <Segmented
+        options={['Daily', 'Weekly', 'Monthly']}
+        onChange={onChange}
+        onKeyDownCapture={(event) => {
+          if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+            event.preventDefault();
+          }
+        }}
+      />,
+    );
+    const [first] = getAllByRole('radio');
+    fireEvent.keyDown(first, { key: 'ArrowDown' });
+    fireEvent.keyDown(first, { key: 'ArrowUp' });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(first, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenCalledWith('Weekly');
+  });
+
   it('should handle circular navigation with arrow keys', async () => {
     const user = userEvent.setup();
     const onChange = jest.fn();
