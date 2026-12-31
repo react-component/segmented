@@ -297,6 +297,33 @@ describe('rc-segmented', () => {
   });
 
   describe('render segmented with CSSMotion', () => {
+    it('moves the thumb when prefixCls contains a colon', () => {
+      const { container, getAllByRole } = render(
+        <Segmented prefixCls="app:segment" options={['Day', 'Week']} />,
+      );
+      const offsetParent = jest
+        .spyOn(HTMLElement.prototype, 'offsetParent', 'get')
+        .mockReturnValue(container);
+
+      try {
+        const items = container.getElementsByClassName('app:segment-item');
+        Object.defineProperty(items[0], 'offsetLeft', { value: 8 });
+        Object.defineProperty(items[1], 'offsetLeft', { value: 70 });
+
+        const radios = getAllByRole('radio');
+        fireEvent.click(radios[1]);
+        expect(radios[1]).toBeChecked();
+        const thumbs = container.getElementsByClassName('app:segment-thumb');
+        expect(thumbs).toHaveLength(1);
+        expect(thumbs[0]).toHaveStyle({
+          '--thumb-start-left': '8px',
+          '--thumb-active-left': '70px',
+        });
+      } finally {
+        offsetParent.mockRestore();
+      }
+    });
+
     it('basic', () => {
       const offsetParentSpy = jest
         .spyOn(HTMLElement.prototype, 'offsetParent', 'get')

@@ -90,9 +90,9 @@ export default function MotionThumb(props: MotionThumbInterface) {
   // =========================== Effect ===========================
   const findValueElement = (val: SegmentedValue) => {
     const index = getValueIndex(val);
-    const ele = containerRef.current?.querySelectorAll<HTMLDivElement>(
-      `.${prefixCls}-item`,
-    )[index];
+    const ele = containerRef.current?.getElementsByClassName(
+      `${prefixCls}-item`,
+    )[index] as HTMLElement | undefined;
     return ele?.offsetParent && ele;
   };
 
